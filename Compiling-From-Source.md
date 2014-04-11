@@ -1,0 +1,3 @@
+- Download the video encoder codec from http://code.google.com/p/webm/downloads/list
+- Install "yasm" compiler
+- Build against a target: "./configure --target=x86_64-linux-gcc && make"
