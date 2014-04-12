@@ -1,3 +1,4 @@
 - Download the video encoder codec from http://code.google.com/p/webm/downloads/list
 - Install "yasm" compiler
-- Build against a target: "./configure --target=x86_64-linux-gcc && make"
+- Build against a target: "./configure --target=x86_64-linux-gcc --enable-shared && make"
+- Run the tests? "test_libvpx" - some of them errored for me, not sure its an issue? (360 failures)
