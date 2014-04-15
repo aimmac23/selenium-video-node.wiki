@@ -7,4 +7,8 @@
 
 Example run command:
 
-java -cp selenium-video-node-0.2-SNAPSHOT:../../selenium-server-standalone-2.40.0.jar org.openqa.grid.selenium.GridLauncher -servlets com.mooo.mmac23.node.servlet.VideoRecordingControlServlet -proxy com.mooo.aimmac23.hub.proxy.VideoProxy -browser "browserName=firefox" -role node
+java -cp selenium-video-node-0.2-SNAPSHOT.jar:../../selenium-server-standalone-2.40.0.jar org.openqa.grid.selenium.GridLauncher -servlets com.mooo.mmac23.node.servlet.VideoRecordingControlServlet -proxy com.mooo.aimmac23.hub.proxy.VideoProxy -browser "browserName=firefox" -role node
+
+Example Hub command:
+
+java -cp selenium-video-node-0.2-SNAPSHOT.jar:../../selenium-server-standalone-2.40.0.jar org.openqa.grid.selenium.GridLauncher -servlets com.mooo.aimmac23.hub.servlet.HubVideoDownloadServlet -role hub 
