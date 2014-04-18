@@ -1,14 +1,19 @@
+
+## Compiling native dependencies
+
+### WebM/VP8 encoder
+
 - Download the video encoder codec from http://code.google.com/p/webm/downloads/list
 - Install "yasm" compiler
-- Build against a target: "./configure --target=x86_64-linux-gcc --enable-shared && make"
-- Run the tests? "test_libvpx" - some of them errored for me, not sure its an issue? (360 failures)
+- Build against a target: `./configure --target=x86_64-linux-gcc --enable-shared && make -j 4`
+- Run the tests - `./test_libvpx` - some of them errored for me, not sure its an issue? (360 failures)
 
-*** A lot more stuff here ***
+### YUV Library
 
-Example run command:
+We need this to convert from RGB Java screenshots to YUV images, which the encoder requires.
 
-java -cp selenium-video-node-0.2-SNAPSHOT.jar:../../selenium-server-standalone-2.40.0.jar org.openqa.grid.selenium.GridLauncher -servlets com.mooo.mmac23.node.servlet.VideoRecordingControlServlet -proxy com.mooo.aimmac23.hub.proxy.VideoProxy -browser "browserName=firefox" -role node
-
-Example Hub command:
-
-java -cp selenium-video-node-0.2-SNAPSHOT.jar:../../selenium-server-standalone-2.40.0.jar org.openqa.grid.selenium.GridLauncher -servlets com.mooo.aimmac23.hub.servlet.HubVideoDownloadServlet -role hub 
+Follow the instructions at https://code.google.com/p/libyuv/wiki/GettingStarted
+- Modify the "libyuv.gyp" file
+    - In the 'targets' section, modify 'type' to be 'shared_library'
+    - Comment out 'standalone_static_library'
+    - Uncomment LIBYUV_USING_SHARED_LIBRARY (in 'defines' section)
