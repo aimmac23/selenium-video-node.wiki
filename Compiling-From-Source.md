@@ -1,4 +1,3 @@
-
 ## Compiling native dependencies
 
 ### WebM/VP8 encoder
@@ -17,3 +16,5 @@ Follow the instructions at https://code.google.com/p/libyuv/wiki/GettingStarted
     - In the 'targets' section, modify 'type' to be 'shared_library'
     - Comment out 'standalone_static_library'
     - Uncomment LIBYUV_USING_SHARED_LIBRARY (in 'defines' section)
+- Re-run ` gclient runhooks` in the root gclient directory (one above the actual libyuv checkout)
+- Proceed to compile step (which errors for me when linking test code), but you should find the generated library at "out/Release/lib/libyuv.so"
