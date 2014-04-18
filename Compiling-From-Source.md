@@ -7,6 +7,11 @@
 - Build against a target: `./configure --target=x86_64-linux-gcc --enable-shared && make -j 4`
 - Run the tests - `./test_libvpx` - some of them errored for me, not sure its an issue? (360 failures)
 
+### WebM encoder
+
+For whatever reason, this code isn't included in the above library
+`gcc webmenc.c third_party/libmkv/EbmlWriter.c -I . -shared -fPIC -o libmkv.so`
+
 ### YUV Library
 
 We need this to convert from RGB Java screenshots to YUV images, which the encoder requires.
