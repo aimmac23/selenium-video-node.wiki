@@ -9,7 +9,8 @@
 
 ### WebM encoder
 
-For whatever reason, this code isn't included in the above library
+For whatever reason, this code isn't included in the above library:
+
 `gcc webmenc.c third_party/libmkv/EbmlWriter.c -I . -shared -fPIC -o libmkv.so`
 
 ### YUV Library
