@@ -24,3 +24,9 @@ Follow the instructions at https://code.google.com/p/libyuv/wiki/GettingStarted
     - Uncomment LIBYUV_USING_SHARED_LIBRARY (in 'defines' section)
 - Re-run ` gclient runhooks` in the root gclient directory (one above the actual libyuv checkout)
 - Proceed to compile step (which errors for me when linking test code), but you should find the generated library at "out/Release/lib/libyuv.so"
+
+### Compiling native code interface
+
+TODO: This should really be integrated into the build system
+
+`gcc src/main/c/encoder_interface.c -I /home/aim/dev/libvpx-v1.3.0/ -I /home/aim/dev/libyuv/trunk/include/ -I /home/aim/dev/libvpx-v1.3.0/third_party/libmkv -fPIC -shared -o src/main/resources/libinterface.so`
