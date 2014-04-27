@@ -7,9 +7,16 @@ So far its has involved:
 
 ## LibVPX
 
-Seems to be working fine, apart from erroring out when trying to strip the library variables. At this point we can take over the process with:
+Seems to be working fine, apart from erroring out when trying to strip the library variables. At this point we can take over the process by adding some code to the Makefile:
 
-`dlltool -l libvpx.dll libvpx_g.a --export-all-symbols`
+In the Makefile immediately after "define archive_template", add this to the top of the rule:
+
+`
+@echo "   [HACK] libvpx.dll"
+$(qexec)$$(CC) $$? -o libvpx.dll -shared
+`
+
+NOTE: Each line above should start with a TAB character
 
 ## LibMKV
 
