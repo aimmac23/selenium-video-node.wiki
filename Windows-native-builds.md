@@ -5,6 +5,14 @@ So far its has involved:
  - http://win-builds.org
  - Some manual linking steps/workarounds
 
+## Final Known state
+
+I didn't write down most of what I did, because a lot of it didn't work. However. the following is known about the final state:
+
+* The Windows PATH environment variable having (at the end of the variable) Depot Tools checkout (for libyuv) AND the BIN folder for MinGW's msys installation (which was slightly different from what win-builds installed)
+* Dropping down to the BASH prompt from MinGW's msys installation and running a command from win-builds made the terminal use the compiler from win-builds.
+* I used a old-ish installation of MingGW (~2010), because the later one had issues for me (and I was following the instructions for one of the libraries). I used the latest version of win-builds, which seemed to install more recent versions of things into MingGW.
+
 ## LibVPX
 
 Seems to be working fine, apart from erroring out when trying to strip the library variables. At this point we can take over the process by adding some code to the Makefile:
