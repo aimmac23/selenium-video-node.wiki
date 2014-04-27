@@ -12,7 +12,7 @@ Seems to be working fine, apart from erroring out when trying to strip the libra
 In the Makefile immediately after "define archive_template", add this to the top of the rule:
 
 `
-@echo "   [HACK] libvpx.dll"
+@echo "   [HACK] libvpx.dll" \
 $(qexec)$$(CC) $$? -o libvpx.dll -shared
 `
 
