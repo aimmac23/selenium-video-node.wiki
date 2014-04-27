@@ -22,6 +22,16 @@ NOTE: Each line above should start with a TAB character
 
 Use this command:
 
-`gcc webmenc.c third_party/libmkv/EbmlWriter.c -I . -shared -fPIC -o libmkv.dll -lvpx -L .`
+`gcc webmenc.c third_party/libmkv/EbmlWriter.c -I . -shared -o libmkv.dll -lvpx -L .`
 
-We could probably omit "-fPIC"
+## LibYUV
+
+Follow the Linux instructions, but instead of using the "ninja/gyp" system to compile things, Follow the Linux instructions using Make. When the code is compiled, run:
+
+gcc -o libyuv.dll \`ls source/*.o\` -shared
+
+Which will re-use the compiled files.
+
+## Compiling native code interface
+
+Very similar, but also link against the other generated libraries.
