@@ -16,3 +16,12 @@ I'm not sure the LD_NOMAP was required in the end.
 # LibMKV
 
     gcc webmenc.c third_party/libmkv/EbmlWriter.c -o libmkv.dylib -dynamiclib -I . -L . -lvpx -mmacosx-version-min=10.5 '-W',-install_name,@rpath/libmkv.dylib'
+
+# LibYUV
+
+    CXXFLAGS="-O2 -mmacosx-version-min=10.5" make -f linux.mk
+    gcc source/*.o -o libyuv.dylib -dynamiclib -mmacosx-version-min=10.5 '-Wl,-install_name,@rpath/libyuv.dylib'
+
+# LibInterface
+
+    gcc src/main/c/encoder_interface.c -o libinterface.dylib -dynamiclib -I ../libvpx-v1.3.0/ -I ../libyuv/trunk/include -L binaries/64bit/ -lvpx -lmkv -lyuv  -mmacosx-version-min=10.5 
