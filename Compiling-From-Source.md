@@ -10,7 +10,7 @@
 
 To be:
 
-     `frame_time = (uint64_t)1000 * ebml->framerate.num / ebml->framerate.den;`
+     frame_time = (uint64_t)1000 * ebml->framerate.num / ebml->framerate.den;
 
 - Build against a target: `./configure --target=x86_64-linux-gcc --enable-shared && make -j 4`
 - Run the tests - `./test_libvpx` - some of them errored for me, not sure its an issue? (360 failures)
