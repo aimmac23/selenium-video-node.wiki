@@ -38,3 +38,15 @@ Follow the instructions at https://code.google.com/p/libyuv/wiki/GettingStarted
 TODO: This should really be integrated into the build system
 
 `gcc src/main/c/encoder_interface.c -I /home/aim/dev/libvpx-v1.3.0/ -I /home/aim/dev/libyuv/trunk/include/ -I /home/aim/dev/libvpx-v1.3.0/third_party/libmkv -fPIC -shared -o src/main/resources/libinterface.so`
+
+### Compiling Xvfb acceleration module
+
+This is only applicable under Linux.
+
+Install (on Debian):
+
+`apt-get install x11proto-core-dev`
+
+Then compile:
+
+`gcc src/main/c/xvfb_interface.c -shared -fPIC -o src/main/resources/libxvfb_interface.so`
