@@ -14,9 +14,6 @@ Install Git for Windows: http://git-scm.com/download/win. I told it to install i
 
 Install the YASM compiler: http://yasm.tortall.net/Download.html - I recommend dropping it in C:\MinGW\bin and symlinking it as "yasm". I downloaded version 1.2.0, to avoid an additional library dependency I didn't have.
 
-
-
-
 ## LibVPX
 
 TODO: Insert instructions from cross-compiling section
@@ -31,6 +28,24 @@ $(qexec)$$(CC) $$? -o libvpx.dll -shared
 `
 
 NOTE: Each line above should start with a TAB character, otherwise it won't work (Makefile syntax)
+
+## LibMKV
+
+Use this command:
+
+`gcc webmenc.c third_party/libmkv/EbmlWriter.c -I . -shared -o libmkv.dll -lvpx -L .`
+
+## LibYUV
+
+When installing depot_tools, you have to put the checkout at the START of the path.
+
+NOTE: depot_tools was broken when I tried re-writing these instructions - so this part will be pretty unclear.
+
+Follow the Linux instructions, but instead of using the "ninja/gyp" system to compile things, Follow the Linux instructions using Make. When the code is compiled, run:
+
+gcc -o libyuv.dll \`ls source/*.o\` -shared
+
+Which will re-use the compiled files.
 
 
 ----- REWRITE LINE -----
@@ -52,19 +67,6 @@ I didn't write down most of what I did, because a lot of it didn't work. However
 
 
 
-## LibMKV
-
-Use this command:
-
-`gcc webmenc.c third_party/libmkv/EbmlWriter.c -I . -shared -o libmkv.dll -lvpx -L .`
-
-## LibYUV
-
-Follow the Linux instructions, but instead of using the "ninja/gyp" system to compile things, Follow the Linux instructions using Make. When the code is compiled, run:
-
-gcc -o libyuv.dll \`ls source/*.o\` -shared
-
-Which will re-use the compiled files.
 
 ## Compiling native code interface
 
