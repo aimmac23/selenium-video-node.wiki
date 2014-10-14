@@ -12,6 +12,9 @@ Restart the command line (if started), and test that the "ls" command works (it 
 
 Install Git for Windows: http://git-scm.com/download/win. I told it to install itself only for the Windows command line prompt, but since MSYS BASH is also reading the same environment variables, it works there too. Restart your command line prompt to pickup the change.
 
+Install the YASM compiler: http://yasm.tortall.net/Download.html - I recommend dropping it in C:\MinGW\bin and symlinking it as "yasm". I downloaded version 1.2.0, to avoid an additional library dependency I didn't have.
+
+
 
 
 
