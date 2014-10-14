@@ -17,7 +17,20 @@ Install the YASM compiler: http://yasm.tortall.net/Download.html - I recommend d
 
 
 
+## LibVPX
 
+TODO: Insert instructions from cross-compiling section
+
+Seems to be working fine, apart from erroring out when trying to strip the library variables. At this point we can take over the process by adding some code to the Makefile:
+
+In the Makefile immediately after "define archive_template", add this to the top of the rule:
+
+`
+@echo "   [HACK] libvpx.dll"
+$(qexec)$$(CC) $$? -o libvpx.dll -shared
+`
+
+NOTE: Each line above should start with a TAB character, otherwise it won't work (Makefile syntax)
 
 
 ----- REWRITE LINE -----
@@ -37,18 +50,7 @@ I didn't write down most of what I did, because a lot of it didn't work. However
 * Dropping down to the BASH prompt from MinGW's msys installation and running a command from win-builds made the terminal use the compiler from win-builds.
 * I used a old-ish installation of MingGW (~2010), because the later one had issues for me (and I was following the instructions for one of the libraries). I used the latest version of win-builds, which seemed to install more recent versions of things into MingGW.
 
-## LibVPX
 
-Seems to be working fine, apart from erroring out when trying to strip the library variables. At this point we can take over the process by adding some code to the Makefile:
-
-In the Makefile immediately after "define archive_template", add this to the top of the rule:
-
-`
-@echo "   [HACK] libvpx.dll" \
-$(qexec)$$(CC) $$? -o libvpx.dll -shared
-`
-
-NOTE: Each line above should start with a TAB character
 
 ## LibMKV
 
