@@ -1,3 +1,24 @@
+You'll need to install:
+
+mingw, including (for 32-bit platforms):
+ - mingw-developer-toolkit
+ - mingw32-base
+ - mingw32-gcc-g++
+ - msys-base
+
+Add the MSYS bin directory (C:\MinGW\msys\1.0\bin) to the system path (Control Panel -> System Settings -> Advanced System Settings -> Environment variables)
+
+Restart the command line (if started), and test that the "ls" command works (it should).
+
+Install Git for Windows: http://git-scm.com/download/win. I told it to install itself only for the Windows command line prompt, but since MSYS BASH is also reading the same environment variables, it works there too. Restart your command line prompt to pickup the change.
+
+
+
+
+
+
+----- REWRITE LINE -----
+
 Much suffering there is.
 
 So far its has involved:
