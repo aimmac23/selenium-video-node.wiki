@@ -45,7 +45,9 @@ gcc -o libyuv.dll \`ls source/*.o\` -shared
 
 Which will re-use the compiled files.
 
-NOTE: I had a hard time getting this working under a 32-bit Windows Server 2008 VM. A bit of python tools in "gclient_utils" was throwing some sort of "Not implemented" exception when trying to count the number of CPU cores, then trying to execute a Python 3.x module (which doesn't exist under Python 2.7). Hardcoding the CPU count to "1" bypassed the issue.
+NOTE: I had a hard time getting this working under a 32-bit Windows Server 2008 VM. A bit of python tools in "gclient_utils" was throwing some sort of "Not implemented" exception when trying to count the number of CPU cores, then trying to execute a Python 3.x module (which doesn't exist under Python 2.7).
+
+To workaround this issue, set NUMBER_OF_PROCESSORS=1 in Windows System Properties (Environment variables) and restart your shell - this should make it work.
 
 ----- REWRITE LINE -----
 
