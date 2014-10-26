@@ -39,14 +39,13 @@ Use this command:
 
 When installing depot_tools, you have to put the checkout at the START of the path.
 
-NOTE: depot_tools was broken when I tried re-writing these instructions - so this part will be pretty unclear.
-
 Follow the Linux instructions, but instead of using the "ninja/gyp" system to compile things, Follow the Linux instructions using Make. When the code is compiled, run:
 
 gcc -o libyuv.dll \`ls source/*.o\` -shared
 
 Which will re-use the compiled files.
 
+NOTE: I had a hard time getting this working under a 32-bit Windows Server 2008 VM. A bit of python tools in "gclient_utils" was throwing some sort of "Not implemented" exception when trying to count the number of CPU cores, then trying to execute a Python 3.x module (which doesn't exist under Python 2.7). Hardcoding the CPU count to "1" bypassed the issue.
 
 ----- REWRITE LINE -----
 
