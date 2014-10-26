@@ -49,6 +49,11 @@ NOTE: I had a hard time getting this working under a 32-bit Windows Server 2008 
 
 To workaround this issue, set NUMBER_OF_PROCESSORS=1 in Windows System Properties (Environment variables) and restart your shell - this should make it work.
 
+NOTE: When I last followed these instructions (for the 32-bit compile), the Makefile had disappeared. Instead I ran:
+
+C:\Users\Administrator\dev\trunk>g++  source/*.cc -I include -shared -o libyuv.dll
+
+To produce the DLL. I don't know if this included any assembly optimisations...
 ----- REWRITE LINE -----
 
 Much suffering there is.
