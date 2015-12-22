@@ -24,7 +24,10 @@ In the Makefile immediately after "define archive_template", add this to the top
 
 `
 @echo "   [HACK] libvpx.dll"
-$(qexec)$$(CC) $$? -o libvpx.dll -shared
+`
+
+`
+$(qexec)$$(CC) $$? -o libvpx.dll -shared -static-libgcc
 `
 
 NOTE: Each line above should start with a TAB character, otherwise it won't work (Makefile syntax)
