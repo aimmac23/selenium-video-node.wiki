@@ -36,7 +36,7 @@ NOTE: Each line above should start with a TAB character, otherwise it won't work
 
 Use this command:
 
-`gcc webmenc.c third_party/libmkv/EbmlWriter.c -I . -shared -o libmkv.dll -lvpx -L .`
+`gcc webmenc.c third_party/libmkv/EbmlWriter.c -I . -shared -o libmkv.dll -static-libgcc -lvpx -L .`
 
 ## LibYUV
 
@@ -44,7 +44,7 @@ When installing depot_tools, you have to put the checkout at the START of the pa
 
 Follow the Linux instructions, but instead of using the "ninja/gyp" system to compile things, Follow the Linux instructions using Make. When the code is compiled, run:
 
-gcc -o libyuv.dll \`ls source/*.o\` -shared
+gcc -o libyuv.dll \`ls source/*.o\` -shared -static-libgcc
 
 Which will re-use the compiled files.
 
