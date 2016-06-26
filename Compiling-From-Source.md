@@ -17,6 +17,25 @@ To be:
 
 ### WebM encoder
 
+Download a version of the webm encoder from the project page (using version 1.0.0.27):
+
+https://github.com/webmproject/libwebm/tree/libwebm-1.0.0.27
+
+Follow the insructions on the project page.
+
+If your local PC has GCC, then you may need to pass some additional options to CMake:
+
+   CXXFLAGS="-std=c++11 -fPIC" cmake .
+
+I also had to add this line to webm2pes.h, to avoid errors involving memcpy and the std namespace:
+   #include <cstring>
+
+Convert the static library into a shared library:
+
+   g++ -Wl,--whole-archive libwebm.a -Wl,--no-whole-archive -shared -fPIC -o libwebm_mine.so
+
+======================== OLD:
+
 For whatever reason, this code isn't included in the above library:
 
 `gcc webmenc.c third_party/libmkv/EbmlWriter.c -I . -shared -fPIC -o libmkv.so`
